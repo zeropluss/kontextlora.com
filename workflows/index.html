@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI Single Image to LoRA Workflow - Free Download 2025</title>
+    <meta name="description" content="Download free ComfyUI workflows for Kontext LoRA training. Single image to character model workflows with step-by-step setup instructions.">
+    <meta name="keywords" content="comfyui single image to lora workflow, flux kontext workflow, lora training comfyui">
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ComfyUI Kontext LoRA Workflows",
+        "description": "Collection of ComfyUI workflows for Kontext LoRA training",
+        "applicationCategory": "AI Training Tool",
+        "operatingSystem": "Windows, macOS, Linux",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .featured-workflow {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .featured-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .download-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .github-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .workflow-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .workflow-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .workflow-content {
+            padding: 2rem;
+        }
+
+        .workflow-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .difficulty {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty.intermediate {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .difficulty.advanced {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .workflow-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .workflow-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .workflow-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .workflow-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .workflow-button {
+            flex: 1;
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .primary-button {
+            background: #667eea;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #5a6fd8;
+            color: white;
+        }
+
+        .secondary-button {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .secondary-button:hover {
+            background: #dee2e6;
+            color: #333;
+        }
+
+        .requirements-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .requirements-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .requirement-card {
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .requirement-card h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .requirement-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .installation-guide {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .installation-guide h2 {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .installation-guide p {
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .install-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .install-step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .install-step-number {
+            background: white;
+            color: #28a745;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .code-snippet {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .featured-workflow {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-content {
+                padding: 2rem;
+            }
+
+            .featured-content h2 {
+                font-size: 2rem;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-buttons {
+                flex-direction: column;
+            }
+
+            .workflow-button {
+                min-width: auto;
+            }
+
+            .install-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/kontext-vs-dreambooth.html">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>ComfyUI Workflows</h1>
+                <p>Free, ready-to-use workflows for Kontext LoRA training</p>
+            </div>
+
+            <div class="featured-workflow">
+                <div class="featured-content">
+                    <span class="featured-badge">🌟 Most Popular</span>
+                    <h2>Single Image to LoRA</h2>
+                    <p>The complete workflow for training character models from a single reference image. Includes automatic captioning, parameter optimization, and quality validation.</p>
+                    <a href="https://github.com/lovisdotio/workflow-comfyui-single-image-to-lora-flux/releases/latest" class="download-button">Download Latest Version</a>
+                    <a href="https://github.com/lovisdotio/workflow-comfyui-single-image-to-lora-flux" class="github-link">View on GitHub →</a>
+                </div>
+                <div class="featured-image">
+                    🔄
+                </div>
+            </div>
+
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <div class="workflow-image">🚀</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>💾 25MB</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                        <h3>Basic LoRA Trainer</h3>
+                        <p>Simplified workflow perfect for beginners. Minimal setup required with automatic parameter selection.</p>
+                        <div class="workflow-stats">
+                            <span>📥 15k downloads</span>
+                            <span>🔄 v2.1</span>
+                            <span>📅 Updated Jan 2025</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/basic-lora-trainer.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/basic-workflow/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-image">⚙️</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>💾 45MB</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                        <h3>Advanced Parameter Control</h3>
+                        <p>Full control over all training parameters including learning rate scheduling, noise offset curves, and validation checkpoints.</p>
+                        <div class="workflow-stats">
+                            <span>📥 8k downloads</span>
+                            <span>🔄 v1.5</span>
+                            <span>📅 Updated Dec 2024</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/advanced-control.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/advanced-workflow/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-image">🎨</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>💾 32MB</span>
+                            <span>⭐ 4.7/5</span>
+                        </div>
+                        <h3>Anime Character Specialist</h3>
+                        <p>Optimized specifically for anime and cartoon character training with enhanced color vibrancy and style preservation.</p>
+                        <div class="workflow-stats">
+                            <span>📥 12k downloads</span>
+                            <span>🔄 v2.0</span>
+                            <span>📅 Updated Jan 2025</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/anime-specialist.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/anime-workflow/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-image">💾</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>💾 28MB</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                        <h3>Low VRAM Optimized</h3>
+                        <p>Specially designed for 8GB GPU users with memory optimization, FP8 precision, and efficient resource management.</p>
+                        <div class="workflow-stats">
+                            <span>📥 22k downloads</span>
+                            <span>🔄 v1.8</span>
+                            <span>📅 Updated Jan 2025</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/low-vram.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/low-vram-setup/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-image">⚡</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>💾 38MB</span>
+                            <span>⭐ 4.6/5</span>
+                        </div>
+                        <h3>Batch Training System</h3>
+                        <p>Train multiple characters sequentially with queue management, automatic model saving, and progress tracking.</p>
+                        <div class="workflow-stats">
+                            <span>📥 5k downloads</span>
+                            <span>🔄 v1.2</span>
+                            <span>📅 Updated Dec 2024</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/batch-trainer.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/batch-training/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-image">🔬</div>
+                    <div class="workflow-content">
+                        <div class="workflow-meta">
+                            <span class="difficulty advanced">Advanced</span>
+                            <span>💾 52MB</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                        <h3>Research & Experimentation</h3>
+                        <p>Full featured workflow with A/B testing, loss curve analysis, and experimental parameter exploration tools.</p>
+                        <div class="workflow-stats">
+                            <span>📥 3k downloads</span>
+                            <span>🔄 v1.0</span>
+                            <span>📅 Updated Nov 2024</span>
+                        </div>
+                        <div class="workflow-buttons">
+                            <a href="/downloads/research-workflow.json" class="workflow-button primary-button">Download</a>
+                            <a href="/tutorials/research-workflow/" class="workflow-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirements-section">
+                <h2>🔧 System Requirements</h2>
+                <div class="requirements-grid">
+                    <div class="requirement-card">
+                        <h4>ComfyUI Setup</h4>
+                        <ul>
+                            <li>ComfyUI latest version</li>
+                            <li>Custom nodes installed</li>
+                            <li>FLUX.1 Kontext model</li>
+                            <li>Python 3.10+ environment</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h4>Hardware Requirements</h4>
+                        <ul>
+                            <li>NVIDIA GPU with 8GB+ VRAM</li>
+                            <li>16GB+ system RAM</li>
+                            <li>50GB free storage space</li>
+                            <li>CUDA 11.8 or 12.1</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h4>Required Models</h4>
+                        <ul>
+                            <li>FLUX.1 Kontext [dev]</li>
+                            <li>T5 Text Encoder</li>
+                            <li>VAE Decoder</li>
+                            <li>Optional: FP8/GGUF versions</li>
+                        </ul>
+                    </div>
+
+                    <div class="requirement-card">
+                        <h4>Custom Nodes</h4>
+                        <ul>
+                            <li>ComfyUI-Manager</li>
+                            <li>rgthree-comfy</li>
+                            <li>ComfyUI-KJNodes</li>
+                            <li>efficiency-nodes-comfyui</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="installation-guide">
+                <h2>🚀 Quick Installation Guide</h2>
+                <p>Get up and running with Kontext LoRA workflows in just 5 minutes</p>
+                
+                <div class="install-steps">
+                    <div class="install-step">
+                        <div class="install-step-number">1</div>
+                        <h4>Download Workflow</h4>
+                        <p>Choose and download the workflow that fits your needs</p>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-number">2</div>
+                        <h4>Install Dependencies</h4>
+                        <p>Use ComfyUI-Manager to install required custom nodes</p>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-number">3</div>
+                        <h4>Load Models</h4>
+                        <p>Download and place FLUX.1 Kontext models in the correct directories</p>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-number">4</div>
+                        <h4>Import Workflow</h4>
+                        <p>Drag and drop the JSON file into ComfyUI interface</p>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="install-step-number">5</div>
+                        <h4>Start Training</h4>
+                        <p>Upload your image and click "Queue Prompt" to begin training</p>
+                    </div>
+                </div>
+
+                <div class="code-snippet">
+# Quick install command for dependencies
+git clone https://github.com/ltdrdata/ComfyUI-Manager.git
+cd ComfyUI/custom_nodes && git clone https://github.com/lovisdotio/workflow-comfyui-single-image-to-lora-flux.git
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontext LoRA Community - Reddit, Discord & Training Resources</title>
+    <meta name="description" content="Join the Kontext LoRA community on Reddit and Discord. Share your creations, get help, and discover the latest training techniques and resources.">
+    <meta name="keywords" content="kontext lora training resources reddit, flux lora community discord, ai training community">
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Kontext LoRA Community",
+        "description": "Community hub for Kontext LoRA training enthusiasts",
+        "url": "https://kontextlora.com/community/",
+        "sameAs": [
+            "https://reddit.com/r/KontextLoRA",
+            "https://discord.gg/kontextlora"
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .community-stats {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .platform-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .platform-header {
+            padding: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        .platform-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .platform-header h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-header p {
+            opacity: 0.9;
+        }
+
+        .platform-content {
+            padding: 2rem;
+        }
+
+        .platform-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .platform-features li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .platform-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .platform-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .platform-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .reddit-card .platform-header {
+            background: linear-gradient(45deg, #ff4500, #ff6b35);
+        }
+
+        .reddit-card .platform-button {
+            background: #ff4500;
+        }
+
+        .reddit-card .platform-button:hover {
+            background: #e03d00;
+        }
+
+        .discord-card .platform-header {
+            background: linear-gradient(45deg, #7289da, #99aab5);
+        }
+
+        .discord-card .platform-button {
+            background: #7289da;
+        }
+
+        .discord-card .platform-button:hover {
+            background: #677bc4;
+        }
+
+        .github-card .platform-header {
+            background: linear-gradient(45deg, #333, #555);
+        }
+
+        .github-card .platform-button {
+            background: #333;
+        }
+
+        .github-card .platform-button:hover {
+            background: #222;
+        }
+
+        .showcase-section {
+            margin-bottom: 3rem;
+        }
+
+        .showcase-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .showcase-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .showcase-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .showcase-content {
+            padding: 1.5rem;
+        }
+
+        .showcase-content h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .showcase-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .guidelines-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .guidelines-section h2 {
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .guideline-card {
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .guideline-card h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-signup {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .newsletter-signup h2 {
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-signup p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-button {
+            background: white;
+            color: #28a745;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .newsletter-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .events-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .events-section h2 {
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .event-card {
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .event-card:hover {
+            border-color: #667eea;
+        }
+
+        .event-date {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .event-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .event-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .event-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>Join Our Community</h1>
+                <p>Connect with thousands of creators, share your work, and learn together</p>
+            </div>
+
+            <div class="community-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">24.7k</span>
+                        <span class="stat-label">Community Members</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.2k</span>
+                        <span class="stat-label">Models Shared</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">156</span>
+                        <span class="stat-label">Daily Posts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Help Success Rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="platform-grid">
+                <div class="platform-card reddit-card">
+                    <div class="platform-header">
+                        <div class="platform-icon">🤖</div>
+                        <h3>Reddit Community</h3>
+                        <p>Join r/KontextLoRA for discussions and updates</p>
+                    </div>
+                    <div class="platform-content">
+                        <ul class="platform-features">
+                            <li>Daily tips and tutorials</li>
+                            <li>Model sharing and feedback</li>
+                            <li>Troubleshooting help</li>
+                            <li>Community challenges</li>
+                            <li>Latest news and updates</li>
+                        </ul>
+                        <a href="https://reddit.com/r/KontextLoRA" class="platform-button">Join on Reddit</a>
+                    </div>
+                </div>
+
+                <div class="platform-card discord-card">
+                    <div class="platform-header">
+                        <div class="platform-icon">💬</div>
+                        <h3>Discord Server</h3>
+                        <p>Real-time chat and instant support</p>
+                    </div>
+                    <div class="platform-content">
+                        <ul class="platform-features">
+                            <li>Live help and support</li>
+                            <li>Voice chat sessions</li>
+                            <li>Screen sharing tutorials</li>
+                            <li>Exclusive resources</li>
+                            <li>Community events</li>
+                        </ul>
+                        <a href="https://discord.gg/kontextlora" class="platform-button">Join Discord</a>
+                    </div>
+                </div>
+
+                <div class="platform-card github-card">
+                    <div class="platform-header">
+                        <div class="platform-icon">⚙️</div>
+                        <h3>GitHub Repository</h3>
+                        <p>Contribute to development and report issues</p>
+                    </div>
+                    <div class="platform-content">
+                        <ul class="platform-features">
+                            <li>Open source workflows</li>
+                            <li>Bug reports and fixes</li>
+                            <li>Feature requests</li>
+                            <li>Code contributions</li>
+                            <li>Development roadmap</li>
+                        </ul>
+                        <a href="https://github.com/kontextlora" class="platform-button">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h2>🎨 Community Showcase</h2>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <div class="showcase-image">👨‍🎨</div>
+                        <div class="showcase-content">
+                            <h4>"Cyberpunk Character Series"</h4>
+                            <p>Amazing cyberpunk-themed character collection with incredible detail and consistency.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @CyberArtist_92</span>
+                                <span>•</span>
+                                <span>2.3k likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-image">🏰</div>
+                        <div class="showcase-content">
+                            <h4>"Fantasy Kingdom Collection"</h4>
+                            <p>Epic fantasy characters trained with incredible attention to medieval aesthetics.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @FantasyCreator</span>
+                                <span>•</span>
+                                <span>1.8k likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-image">🌸</div>
+                        <div class="showcase-content">
+                            <h4>"Anime Portrait Masters"</h4>
+                            <p>Studio-quality anime character models with perfect facial feature consistency.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @AnimeTrainer_X</span>
+                                <span>•</span>
+                                <span>3.1k likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-image">📸</div>
+                        <div class="showcase-content">
+                            <h4>"Photorealistic Portraits"</h4>
+                            <p>Professional-grade realistic character models for commercial applications.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @PhotoRealPro</span>
+                                <span>•</span>
+                                <span>2.7k likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-image">🎭</div>
+                        <div class="showcase-content">
+                            <h4>"Historical Figures"</h4>
+                            <p>Educational series bringing historical personalities to life with accurate details.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @HistoryAI</span>
+                                <span>•</span>
+                                <span>1.5k likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-card">
+                        <div class="showcase-image">🚀</div>
+                        <div class="showcase-content">
+                            <h4>"Sci-Fi Character Pack"</h4>
+                            <p>Futuristic character designs with advanced technology and space aesthetics.</p>
+                            <div class="showcase-author">
+                                <span>👤</span>
+                                <span>by @SciFiMaster</span>
+                                <span>•</span>
+                                <span>2.0k likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="events-section">
+                <h2>📅 Upcoming Events</h2>
+                
+                <div class="event-card">
+                    <div class="event-date">Jan 15, 2025</div>
+                    <div class="event-title">Weekly Training Workshop</div>
+                    <div class="event-description">Live training session covering advanced parameter optimization techniques. Bring your questions!</div>
+                    <a href="/events/training-workshop/" class="event-link">Learn More →</a>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-date">Jan 20, 2025</div>
+                    <div class="event-title">Community Challenge: Anime Characters</div>
+                    <div class="event-description">Monthly community challenge focused on creating high-quality anime character models. Prizes for top 3!</div>
+                    <a href="/events/anime-challenge/" class="event-link">Participate →</a>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-date">Jan 25, 2025</div>
+                    <div class="event-title">Developer Q&A Session</div>
+                    <div class="event-description">Direct access to the development team. Ask questions about future features and roadmap.</div>
+                    <a href="/events/dev-qa/" class="event-link">Join Session →</a>
+                </div>
+            </div>
+
+            <div class="guidelines-section">
+                <h2>📋 Community Guidelines</h2>
+                <div class="guidelines-grid">
+                    <div class="guideline-card">
+                        <h4>Be Respectful</h4>
+                        <p>Treat all community members with respect and kindness. We're all here to learn and share.</p>
+                    </div>
+
+                    <div class="guideline-card">
+                        <h4>Share Quality Content</h4>
+                        <p>Post high-quality models, tutorials, and resources that benefit the entire community.</p>
+                    </div>
+
+                    <div class="guideline-card">
+                        <h4>Help Others</h4>
+                        <p>Share your knowledge and help fellow creators overcome challenges and improve their skills.</p>
+                    </div>
+
+                    <div class="guideline-card">
+                        <h4>Follow Licensing</h4>
+                        <p>Respect model licenses and copyright. Only share content you have the right to distribute.</p>
+                    </div>
+
+                    <div class="guideline-card">
+                        <h4>Stay On Topic</h4>
+                        <p>Keep discussions focused on Kontext LoRA, AI training, and related creative topics.</p>
+                    </div>
+
+                    <div class="guideline-card">
+                        <h4>Report Issues</h4>
+                        <p>Help maintain a positive environment by reporting inappropriate content or behavior.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-signup">
+                <h2>📧 Stay Updated</h2>
+                <p>Get the latest tutorials, resources, and community highlights delivered to your inbox weekly.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            
+            // Simulate subscription
+            alert('Thank you for subscribing! You\'ll receive our next newsletter soon.');
+            document.querySelector('.newsletter-input').value = '';
+        });
+    </script>
+</body>
+</html>

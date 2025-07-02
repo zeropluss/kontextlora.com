@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Kontext LoRA Workflow Tutorial - ComfyUI Setup Guide 2025</title>
+    <meta name="description" content="Learn to use the basic Kontext LoRA workflow in ComfyUI. Step-by-step tutorial for beginners with automatic parameter selection.">
+    <meta name="keywords" content="basic kontext lora workflow, comfyui tutorial, beginner guide, automatic training">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tutorial-content {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .download-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .download-button {
+            background: #28a745;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .download-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            position: relative;
+        }
+
+        .step:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #28a745;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/kontext-vs-dreambooth.html">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>🚀 Basic Workflow Tutorial</h1>
+                <p>Learn to use the basic Kontext LoRA workflow for automatic character training</p>
+            </div>
+
+            <div class="tutorial-content">
+                <h2>What You'll Learn</h2>
+                <ul>
+                    <li>How to download and install the basic workflow</li>
+                    <li>Setting up your first character training</li>
+                    <li>Understanding automatic parameter selection</li>
+                    <li>Monitoring training progress</li>
+                    <li>Exporting your trained LoRA model</li>
+                </ul>
+
+                <div class="download-section">
+                    <h3>📥 Download Required Files</h3>
+                    <p>First, download the basic workflow JSON file:</p>
+                    <a href="/downloads/basic-lora-trainer.json" class="download-button" download>Download Basic Workflow</a>
+                </div>
+
+                <h2>Prerequisites</h2>
+                <ul>
+                    <li>ComfyUI installed and working</li>
+                    <li>FLUX.1 Kontext [dev] model downloaded</li>
+                    <li>GPU with 8GB+ VRAM (recommended)</li>
+                    <li>At least 16GB system RAM</li>
+                </ul>
+
+                <h2>Step-by-Step Instructions</h2>
+                
+                <div class="step-list">
+                    <div class="step">
+                        <h3>Install Required Custom Nodes</h3>
+                        <p>Open ComfyUI-Manager and install these essential nodes:</p>
+                        <div class="code-block">
+# Required custom nodes:
+- ComfyUI-Manager
+- rgthree-comfy  
+- ComfyUI-KJNodes
+- efficiency-nodes-comfyui
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h3>Download the Workflow</h3>
+                        <p>Download the basic-lora-trainer.json file and save it to your computer.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Import into ComfyUI</h3>
+                        <p>Drag and drop the JSON file into your ComfyUI interface. The workflow will automatically load with all nodes connected.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Prepare Your Reference Image</h3>
+                        <ul>
+                            <li>Use a high-quality image (1024x1024 recommended)</li>
+                            <li>Character should take up most of the frame</li>
+                            <li>Clear lighting and minimal background clutter</li>
+                            <li>JPG, JPEG, or PNG format</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h3>Configure the Workflow</h3>
+                        <p>The basic workflow uses automatic settings, but you can adjust:</p>
+                        <ul>
+                            <li><strong>Character name:</strong> Enter a unique name for your character</li>
+                            <li><strong>Training steps:</strong> Default 1000 (increase for higher quality)</li>
+                            <li><strong>Output path:</strong> Where to save your trained model</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h3>Start Training</h3>
+                        <p>Click "Queue Prompt" to begin training. The process typically takes 5-15 minutes depending on your GPU.</p>
+                        <div class="code-block">
+Training Progress:
+Step 100/1000 - Loss: 0.125
+Step 200/1000 - Loss: 0.089  
+Step 500/1000 - Loss: 0.045
+Step 1000/1000 - Complete!
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h3>Test Your Model</h3>
+                        <p>Once training completes, test your LoRA model:</p>
+                        <ul>
+                            <li>Load the saved .safetensors file in ComfyUI</li>
+                            <li>Try generating images with your character name</li>
+                            <li>Experiment with different prompts and styles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>Tips for Best Results</h2>
+                <ul>
+                    <li><strong>Quality images:</strong> Use the highest quality reference image possible</li>
+                    <li><strong>Unique names:</strong> Choose distinctive character names to avoid conflicts</li>
+                    <li><strong>Monitor VRAM:</strong> Keep an eye on memory usage during training</li>
+                    <li><strong>Patience:</strong> Let training complete fully for best quality</li>
+                </ul>
+
+                <h2>Next Steps</h2>
+                <p>Once you've mastered the basic workflow, consider:</p>
+                <ul>
+                    <li><a href="/tutorials/low-vram-setup/">Low VRAM optimization</a> for 8GB GPUs</li>
+                    <li><a href="/tutorials/anime-workflow/">Anime character training</a> for stylized characters</li>
+                    <li><a href="/settings/">Advanced parameter tuning</a> for custom settings</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

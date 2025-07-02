@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontext LoRA Tutorials - Complete Training Guides | 2025</title>
+    <meta name="description" content="Complete collection of Kontext LoRA tutorials - from beginner basics to advanced techniques. Learn single-image training with FLUX.1 step-by-step.">
+    <meta name="keywords" content="kontext lora tutorial, flux lora guide, single image training, dreambooth alternative, comfyui workflow tutorial">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Kontext LoRA Tutorials",
+        "description": "Complete collection of Kontext LoRA training tutorials and guides",
+        "url": "https://kontextlora.com/tutorials/",
+        "hasPart": [
+            {
+                "@type": "Article",
+                "name": "Beginner's Guide to Kontext LoRA",
+                "url": "https://kontextlora.com/tutorials/beginners-guide/"
+            },
+            {
+                "@type": "Article", 
+                "name": "Advanced Training Techniques",
+                "url": "https://kontextlora.com/tutorials/advanced-techniques/"
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tutorial-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .tutorial-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .tutorial-content {
+            padding: 2rem;
+        }
+
+        .tutorial-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .difficulty {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty.intermediate {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .difficulty.advanced {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .tutorial-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .tutorial-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .tutorial-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .tutorial-link:hover {
+            background: #5a6fd8;
+            color: white;
+        }
+
+        .tutorial-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .categories {
+            margin-bottom: 3rem;
+        }
+
+        .categories h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Featured Tutorial */
+        .featured-tutorial {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .featured-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .tutorials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-tutorial {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-content {
+                padding: 2rem;
+            }
+
+            .featured-content h2 {
+                font-size: 2rem;
+            }
+
+            .category-filter {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> / Tutorials
+            </div>
+
+            <div class="page-header">
+                <h1>Kontext LoRA Tutorials</h1>
+                <p>Master single-image character training with our comprehensive guides</p>
+            </div>
+
+            <!-- Featured Tutorial -->
+            <div class="featured-tutorial">
+                <div class="featured-content">
+                    <span class="featured-badge">⭐ Most Popular</span>
+                    <h2>Complete Beginner's Guide</h2>
+                    <p>Start your Kontext LoRA journey with our step-by-step tutorial. Learn to create stunning character models from single images in under 30 minutes.</p>
+                    <a href="/tutorials/beginners-guide/" class="tutorial-link">Start Learning Now</a>
+                </div>
+                <div class="featured-image">
+                    🎓
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <h2>Browse by Category</h2>
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">All Tutorials</button>
+                    <button class="filter-btn" data-category="beginner">Beginner</button>
+                    <button class="filter-btn" data-category="intermediate">Intermediate</button>
+                    <button class="filter-btn" data-category="advanced">Advanced</button>
+                    <button class="filter-btn" data-category="workflow">Workflows</button>
+                    <button class="filter-btn" data-category="troubleshooting">Troubleshooting</button>
+                </div>
+            </div>
+
+            <!-- Tutorials Grid -->
+            <div class="tutorials-grid">
+                <div class="tutorial-card" data-category="beginner">
+                    <div class="tutorial-image">🚀</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>⏱️ 15 min read</span>
+                        </div>
+                        <h3>How to Train LoRA with One Image</h3>
+                        <p>Learn the fundamentals of Kontext LoRA training using just a single reference image. Perfect for absolute beginners.</p>
+                        <a href="/tutorials/single-image-training/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 125k views</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="intermediate">
+                    <div class="tutorial-image">⚙️</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>⏱️ 25 min read</span>
+                        </div>
+                        <h3>Optimal Parameter Settings</h3>
+                        <p>Deep dive into learning rates, noise offset, and training parameters for maximum quality results.</p>
+                        <a href="/tutorials/parameter-optimization/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 89k views</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="workflow">
+                    <div class="tutorial-image">🔄</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>⏱️ 20 min read</span>
+                        </div>
+                        <h3>ComfyUI Workflow Setup</h3>
+                        <p>Complete guide to setting up the single-image to LoRA workflow in ComfyUI with downloadable nodes.</p>
+                        <a href="/tutorials/comfyui-setup/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 156k views</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="troubleshooting">
+                    <div class="tutorial-image">🛠️</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>⏱️ 12 min read</span>
+                        </div>
+                        <h3>CUDA Memory Error Solutions</h3>
+                        <p>Fix out-of-memory errors on 8GB, 12GB, and 16GB GPUs with proven optimization techniques.</p>
+                        <a href="/tutorials/memory-optimization/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 78k views</span>
+                            <span>⭐ 4.7/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="advanced">
+                    <div class="tutorial-image">🎨</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty advanced">Advanced</span>
+                            <span>⏱️ 35 min read</span>
+                        </div>
+                        <h3>Character Consistency Techniques</h3>
+                        <p>Advanced methods for maintaining character consistency across different poses, lighting, and scenarios.</p>
+                        <a href="/tutorials/character-consistency/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 45k views</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="beginner">
+                    <div class="tutorial-image">📱</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span>⏱️ 18 min read</span>
+                        </div>
+                        <h3>Training on Google Colab</h3>
+                        <p>Free cloud-based training using Google Colab with step-by-step notebook setup instructions.</p>
+                        <a href="/tutorials/google-colab/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 92k views</span>
+                            <span>⭐ 4.6/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="advanced">
+                    <div class="tutorial-image">🔬</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty advanced">Advanced</span>
+                            <span>⏱️ 40 min read</span>
+                        </div>
+                        <h3>Custom Dataset Preparation</h3>
+                        <p>Learn to create and curate high-quality datasets for specialized character training scenarios.</p>
+                        <a href="/tutorials/dataset-preparation/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 31k views</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="intermediate">
+                    <div class="tutorial-image">🎯</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>⏱️ 28 min read</span>
+                        </div>
+                        <h3>Style Transfer with LoRA</h3>
+                        <p>Combine character training with artistic styles for unique creative results and artistic applications.</p>
+                        <a href="/tutorials/style-transfer/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 67k views</span>
+                            <span>⭐ 4.7/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-card" data-category="workflow">
+                    <div class="tutorial-image">⚡</div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-meta">
+                            <span class="difficulty intermediate">Intermediate</span>
+                            <span>⏱️ 22 min read</span>
+                        </div>
+                        <h3>Batch Training Automation</h3>
+                        <p>Automate multiple character training sessions with scripts and batch processing workflows.</p>
+                        <a href="/tutorials/batch-automation/" class="tutorial-link">Read Tutorial</a>
+                        <div class="tutorial-stats">
+                            <span>👀 54k views</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Category filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const tutorialCards = document.querySelectorAll('.tutorial-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                
+                tutorialCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

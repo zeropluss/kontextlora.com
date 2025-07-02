@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontext LoRA Memory Calculator - GPU VRAM Requirements 2025</title>
+    <meta name="description" content="Calculate exact VRAM requirements for Kontext LoRA training. Check if your GPU can handle different settings and find optimal parameters.">
+    <meta name="keywords" content="kontext lora memory calculator, gpu vram requirements, flux memory usage">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-results {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .calculate-btn {
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .result-value.safe {
+            color: #28a745;
+        }
+
+        .result-value.warning {
+            color: #ffc107;
+        }
+
+        .result-value.danger {
+            color: #dc3545;
+        }
+
+        .compatibility-card {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .compatibility-card.compatible {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .compatibility-card.limited {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+
+        .compatibility-card.incompatible {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .gpu-presets {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .preset-btn {
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .preset-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .preset-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/kontext-vs-dreambooth.html">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1>🧮 Memory Requirements Calculator</h1>
+                <p>Calculate exact VRAM requirements for your Kontext LoRA training setup</p>
+            </div>
+
+            <div class="gpu-presets">
+                <h2>Quick GPU Presets</h2>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-vram="8" data-gpu="RTX 3060/3070">
+                        <strong>RTX 3060/3070</strong><br>8GB VRAM
+                    </button>
+                    <button class="preset-btn" data-vram="10" data-gpu="RTX 3080">
+                        <strong>RTX 3080</strong><br>10GB VRAM
+                    </button>
+                    <button class="preset-btn" data-vram="12" data-gpu="RTX 4070">
+                        <strong>RTX 4070</strong><br>12GB VRAM
+                    </button>
+                    <button class="preset-btn" data-vram="16" data-gpu="RTX 4080">
+                        <strong>RTX 4080</strong><br>16GB VRAM
+                    </button>
+                    <button class="preset-btn" data-vram="24" data-gpu="RTX 3090/4090">
+                        <strong>RTX 3090/4090</strong><br>24GB VRAM
+                    </button>
+                </div>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <h3>Configuration Settings</h3>
+                    
+                    <div class="form-group">
+                        <label for="gpu-vram">GPU VRAM (GB)</label>
+                        <input type="number" id="gpu-vram" min="4" max="80" value="8" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model-precision">Model Precision</label>
+                        <select id="model-precision">
+                            <option value="fp16">FP16 (Full Precision)</option>
+                            <option value="fp8">FP8 (Optimized)</option>
+                            <option value="gguf-q8">GGUF-Q8 (Most Efficient)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lora-rank">LoRA Rank</label>
+                        <select id="lora-rank">
+                            <option value="8">8 (Fast)</option>
+                            <option value="12">12 (Balanced)</option>
+                            <option value="16" selected>16 (Standard)</option>
+                            <option value="24">24 (High Quality)</option>
+                            <option value="32">32 (Maximum Quality)</option>
+                            <option value="64">64 (Experimental)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batch-size">Batch Size</label>
+                        <select id="batch-size">
+                            <option value="1" selected>1 (Recommended)</option>
+                            <option value="2">2 (High VRAM only)</option>
+                            <option value="4">4 (Very High VRAM)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gradient-checkpointing">
+                            <input type="checkbox" id="gradient-checkpointing" checked>
+                            Enable Gradient Checkpointing
+                        </label>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculateMemory()">Calculate Requirements</button>
+                </div>
+
+                <div class="calculator-results">
+                    <h3>Memory Analysis</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Base Model Memory:</span>
+                        <span class="result-value" id="base-memory">-</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Training Overhead:</span>
+                        <span class="result-value" id="training-overhead">-</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">LoRA Memory:</span>
+                        <span class="result-value" id="lora-memory">-</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Required:</span>
+                        <span class="result-value" id="total-memory">-</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Available VRAM:</span>
+                        <span class="result-value" id="available-memory">-</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Memory Usage:</span>
+                        <span class="result-value" id="memory-percentage">-</span>
+                    </div>
+
+                    <div class="compatibility-card" id="compatibility-status">
+                        <h4 id="compatibility-title">-</h4>
+                        <p id="compatibility-message">Enter your settings to check compatibility</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // GPU preset functionality
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                // Set VRAM value
+                document.getElementById('gpu-vram').value = btn.dataset.vram;
+                // Auto calculate
+                calculateMemory();
+            });
+        });
+
+        function calculateMemory() {
+            const vram = parseFloat(document.getElementById('gpu-vram').value);
+            const precision = document.getElementById('model-precision').value;
+            const loraRank = parseInt(document.getElementById('lora-rank').value);
+            const batchSize = parseInt(document.getElementById('batch-size').value);
+            const gradientCheckpointing = document.getElementById('gradient-checkpointing').checked;
+
+            // Base memory requirements (in GB)
+            let baseMemory;
+            switch(precision) {
+                case 'fp16':
+                    baseMemory = 12.5;
+                    break;
+                case 'fp8':
+                    baseMemory = 6.8;
+                    break;
+                case 'gguf-q8':
+                    baseMemory = 5.2;
+                    break;
+                default:
+                    baseMemory = 12.5;
+            }
+
+            // Training overhead
+            let trainingOverhead = 2.5 * batchSize;
+            if (gradientCheckpointing) {
+                trainingOverhead *= 0.7; // 30% reduction with gradient checkpointing
+            }
+
+            // LoRA memory (scales with rank)
+            const loraMemory = (loraRank / 16) * 0.8 * batchSize;
+
+            // Total required memory
+            const totalRequired = baseMemory + trainingOverhead + loraMemory;
+
+            // Calculate percentages and compatibility
+            const memoryUsage = (totalRequired / vram) * 100;
+            const availableMemory = Math.max(0, vram - totalRequired);
+
+            // Update display
+            document.getElementById('base-memory').textContent = baseMemory.toFixed(1) + ' GB';
+            document.getElementById('training-overhead').textContent = trainingOverhead.toFixed(1) + ' GB';
+            document.getElementById('lora-memory').textContent = loraMemory.toFixed(1) + ' GB';
+            document.getElementById('total-memory').textContent = totalRequired.toFixed(1) + ' GB';
+            document.getElementById('available-memory').textContent = availableMemory.toFixed(1) + ' GB';
+            
+            const memoryPercentageElement = document.getElementById('memory-percentage');
+            memoryPercentageElement.textContent = memoryUsage.toFixed(0) + '%';
+            
+            // Color code the memory usage
+            if (memoryUsage < 80) {
+                memoryPercentageElement.className = 'result-value safe';
+            } else if (memoryUsage < 95) {
+                memoryPercentageElement.className = 'result-value warning';
+            } else {
+                memoryPercentageElement.className = 'result-value danger';
+            }
+
+            // Update compatibility status
+            const statusCard = document.getElementById('compatibility-status');
+            const statusTitle = document.getElementById('compatibility-title');
+            const statusMessage = document.getElementById('compatibility-message');
+
+            if (memoryUsage < 80) {
+                statusCard.className = 'compatibility-card compatible';
+                statusTitle.textContent = '✅ Fully Compatible';
+                statusMessage.textContent = 'Your GPU has sufficient VRAM for comfortable training with these settings.';
+            } else if (memoryUsage < 95) {
+                statusCard.className = 'compatibility-card limited';
+                statusTitle.textContent = '⚠️ Limited Compatibility';
+                statusMessage.textContent = 'Training possible but may be close to memory limits. Consider reducing LoRA rank or using FP8/GGUF models.';
+            } else {
+                statusCard.className = 'compatibility-card incompatible';
+                statusTitle.textContent = '❌ Insufficient VRAM';
+                statusMessage.textContent = 'Not enough VRAM for these settings. Try GGUF-Q8 models, lower LoRA rank, or enable gradient checkpointing.';
+            }
+        }
+
+        // Auto-calculate on page load
+        window.addEventListener('load', calculateMemory);
+        
+        // Auto-calculate when inputs change
+        document.getElementById('gpu-vram').addEventListener('input', calculateMemory);
+        document.getElementById('model-precision').addEventListener('change', calculateMemory);
+        document.getElementById('lora-rank').addEventListener('change', calculateMemory);
+        document.getElementById('batch-size').addEventListener('change', calculateMemory);
+        document.getElementById('gradient-checkpointing').addEventListener('change', calculateMemory);
+    </script>
+</body>
+</html>

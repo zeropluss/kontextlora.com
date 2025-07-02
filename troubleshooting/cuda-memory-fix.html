@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontext LoRA CUDA Out of Memory 8GB Fix - Complete Guide 2025</title>
+    <meta name="description" content="Fix CUDA out of memory errors when training Kontext LoRA on 8GB, 12GB, and 16GB GPUs. Proven solutions and optimization techniques.">
+    <meta name="keywords" content="kontext lora cuda out of memory 8gb fix, flux memory error, comfyui memory optimization">
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TroubleshootingPage",
+        "headline": "Kontext LoRA CUDA Out of Memory Fix",
+        "description": "Complete troubleshooting guide for CUDA memory errors in Kontext LoRA training",
+        "author": {
+            "@type": "Person",
+            "name": "Kontext LoRA Team"
+        },
+        "datePublished": "2025-01-01"
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .page-header {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .error-badge {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .page-description {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .quick-fix {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .quick-fix h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-fix ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .quick-fix li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .quick-fix li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .content-section h3 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+            color: #444;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .solution-card {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .solution-card.recommended {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-icon {
+            font-size: 2rem;
+        }
+
+        .solution-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .solution-complexity {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-weight: 600;
+        }
+
+        .easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #fdcb6e;
+        }
+
+        .warning-box.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            border-left-color: #dc3545;
+        }
+
+        .warning-box.success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            border-left-color: #28a745;
+        }
+
+        .warning-box strong {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .gpu-comparison {
+            margin: 2rem 0;
+        }
+
+        .gpu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .gpu-table th,
+        .gpu-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .gpu-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .gpu-table .supported {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .gpu-table .limited {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .gpu-table .not-supported {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .step-by-step {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .step:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step h4 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="/tutorials/">Tutorials</a></li>
+                <li><a href="/settings/">Settings Guide</a></li>
+                <li><a href="/workflows/">Workflows</a></li>
+                <li><a href="/comparison/">vs DreamBooth</a></li>
+                <li><a href="/resources/">Resources</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> / <a href="/troubleshooting/">Troubleshooting</a> / CUDA Memory Fix
+            </div>
+
+            <div class="page-header">
+                <span class="error-badge">🚨 Memory Error</span>
+                <h1>CUDA Out of Memory Fix</h1>
+                <p class="page-description">Complete guide to solving memory issues when training Kontext LoRA on 8GB, 12GB, and 16GB GPUs</p>
+            </div>
+
+            <div class="quick-fix">
+                <h2>⚡ Quick Fix (Try This First)</h2>
+                <ul>
+                    <li>Switch to FLUX.1 Dev FP8 or GGUF-Q8 model</li>
+                    <li>Use t5xxl_fp8_e4m3fn text encoder instead of FP16</li>
+                    <li>Set batch size to 1</li>
+                    <li>Close all other applications</li>
+                    <li>Restart ComfyUI and try again</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>🔍 Understanding the Problem</h2>
+                <p>CUDA out of memory errors occur when your GPU's VRAM is insufficient for the training process. FLUX.1 Kontext models are large and memory-intensive, especially when training LoRAs.</p>
+
+                <div class="gpu-comparison">
+                    <h3>GPU VRAM Requirements</h3>
+                    <table class="gpu-table">
+                        <thead>
+                            <tr>
+                                <th>GPU Model</th>
+                                <th>VRAM</th>
+                                <th>FP16 Support</th>
+                                <th>FP8 Support</th>
+                                <th>GGUF Support</th>
+                                <th>Recommended</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>RTX 3060</td>
+                                <td>8GB</td>
+                                <td class="not-supported">No</td>
+                                <td class="limited">Limited</td>
+                                <td class="supported">Yes</td>
+                                <td>GGUF-Q8</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 3070</td>
+                                <td>8GB</td>
+                                <td class="not-supported">No</td>
+                                <td class="limited">Limited</td>
+                                <td class="supported">Yes</td>
+                                <td>GGUF-Q8</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 3080</td>
+                                <td>10GB</td>
+                                <td class="limited">Limited</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP8</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 3090</td>
+                                <td>24GB</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP16</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 4060</td>
+                                <td>8GB</td>
+                                <td class="not-supported">No</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP8/GGUF</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 4070</td>
+                                <td>12GB</td>
+                                <td class="limited">Limited</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP8</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 4080</td>
+                                <td>16GB</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP16</td>
+                            </tr>
+                            <tr>
+                                <td>RTX 4090</td>
+                                <td>24GB</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td class="supported">Yes</td>
+                                <td>FP16</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>💡 Proven Solutions</h2>
+                
+                <div class="solution-grid">
+                    <div class="solution-card recommended">
+                        <div class="solution-header">
+                            <div class="solution-icon">🎯</div>
+                            <div>
+                                <div class="solution-title">Use GGUF-Q8 Models</div>
+                                <span class="solution-complexity easy">Easy</span>
+                            </div>
+                        </div>
+                        <p><strong>Best solution for 8GB GPUs.</strong> GGUF-Q8 provides 99% quality of FP16 while using almost half the VRAM.</p>
+                        <div class="code-block">
+# Download GGUF-Q8 model
+wget https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q8_0.gguf
+                        </div>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">⚙️</div>
+                            <div>
+                                <div class="solution-title">Switch to FP8 Precision</div>
+                                <span class="solution-complexity easy">Easy</span>
+                            </div>
+                        </div>
+                        <p>Use Kijai's FP8 compressed models for significant memory reduction with minimal quality loss.</p>
+                        <div class="code-block">
+# FP8 models use ~6GB less VRAM
+flux1-dev-fp8.safetensors
+t5xxl_fp8_e4m3fn.safetensors
+                        </div>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">🔧</div>
+                            <div>
+                                <div class="solution-title">Optimize Training Parameters</div>
+                                <span class="solution-complexity medium">Medium</span>
+                            </div>
+                        </div>
+                        <p>Adjust training settings to reduce memory footprint without sacrificing quality.</p>
+                        <div class="code-block">
+batch_size: 1
+lora_rank: 8-12 (instead of 16+)
+gradient_accumulation: 1
+precision: fp8
+                        </div>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">💾</div>
+                            <div>
+                                <div class="solution-title">Enable CPU Offloading</div>
+                                <span class="solution-complexity medium">Medium</span>
+                            </div>
+                        </div>
+                        <p>Offload some operations to system RAM when you have 32GB+ system memory.</p>
+                        <div class="code-block">
+# In ComfyUI settings
+split_mode: true
+cpu_offload: true
+                        </div>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">🧹</div>
+                            <div>
+                                <div class="solution-title">Clear GPU Memory</div>
+                                <span class="solution-complexity easy">Easy</span>
+                            </div>
+                        </div>
+                        <p>Free up GPU memory by clearing cache and closing other applications.</p>
+                        <div class="code-block">
+# In Python/ComfyUI console
+import torch
+torch.cuda.empty_cache()
+torch.cuda.synchronize()
+                        </div>
+                    </div>
+
+                    <div class="solution-card">
+                        <div class="solution-header">
+                            <div class="solution-icon">⚡</div>
+                            <div>
+                                <div class="solution-title">Set PyTorch Memory Config</div>
+                                <span class="solution-complexity advanced">Advanced</span>
+                            </div>
+                        </div>
+                        <p>Configure PyTorch memory allocation to prevent fragmentation issues.</p>
+                        <div class="code-block">
+# Set environment variable
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>📋 Step-by-Step Fix Guide</h2>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <h4>Check Your Current Setup</h4>
+                        <p>First, identify your GPU model and VRAM amount:</p>
+                        <div class="code-block">
+# Check GPU info
+nvidia-smi
+# or in Python
+import torch
+print(f"GPU: {torch.cuda.get_device_name()}")
+print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f}GB")
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Download Optimized Models</h4>
+                        <p>Based on your VRAM, download the appropriate model:</p>
+                        <ul>
+                            <li><strong>8GB VRAM:</strong> Download GGUF-Q8 or FP8 models</li>
+                            <li><strong>12GB VRAM:</strong> Download FP8 models</li>
+                            <li><strong>16GB+ VRAM:</strong> Can use FP16 with optimizations</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Update ComfyUI Configuration</h4>
+                        <p>Modify your ComfyUI settings for memory optimization:</p>
+                        <div class="code-block">
+# In extra_model_paths.yaml or settings
+checkpoints:
+  - path: models/checkpoints/flux1-dev-fp8.safetensors
+text_encoders:
+  - path: models/text_encoders/t5xxl_fp8_e4m3fn.safetensors
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Adjust Training Parameters</h4>
+                        <p>Use memory-efficient training settings:</p>
+                        <div class="code-block">
+learning_rate: 2e-4
+batch_size: 1
+lora_rank: 12
+alpha: 24
+precision: fp8
+gradient_checkpointing: true
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Test and Monitor</h4>
+                        <p>Start training and monitor memory usage:</p>
+                        <div class="code-block">
+# Monitor VRAM usage during training
+watch -n 1 nvidia-smi
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>⚠️ Common Mistakes to Avoid</h2>
+                
+                <div class="warning-box error">
+                    <strong>❌ Don't mix precision types</strong>
+                    Using FP16 text encoder with FP8 model can cause compatibility issues.
+                </div>
+
+                <div class="warning-box error">
+                    <strong>❌ Don't ignore system RAM</strong>
+                    Insufficient system RAM (less than 16GB) can cause slowdowns and crashes.
+                </div>
+
+                <div class="warning-box error">
+                    <strong>❌ Don't use high batch sizes</strong>
+                    Batch sizes above 1 exponentially increase memory usage.
+                </div>
+
+                <div class="warning-box error">
+                    <strong>❌ Don't skip model cleanup</strong>
+                    Not clearing GPU cache between training sessions wastes memory.
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>✅ Success Indicators</h2>
+                
+                <div class="warning-box success">
+                    <strong>✅ Training starts without errors</strong>
+                    No CUDA out of memory messages in the console.
+                </div>
+
+                <div class="warning-box success">
+                    <strong>✅ Stable memory usage</strong>
+                    VRAM usage stays below 90% of total capacity.
+                </div>
+
+                <div class="warning-box success">
+                    <strong>✅ Consistent performance</strong>
+                    Training progresses smoothly without memory spikes.
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🆘 Still Having Issues?</h2>
+                <p>If you're still experiencing memory problems after trying these solutions:</p>
+                
+                <ul>
+                    <li><strong>Check system requirements:</strong> Ensure you have adequate system RAM (16GB+)</li>
+                    <li><strong>Update drivers:</strong> Use the latest NVIDIA drivers and CUDA toolkit</li>
+                    <li><strong>Try cloud solutions:</strong> Consider using Google Colab or cloud GPU services</li>
+                    <li><strong>Join the community:</strong> Get help from other users in our Discord and Reddit communities</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>💡 Pro Tip</strong>
+                    Consider upgrading to a GPU with more VRAM if you frequently work with AI models. The RTX 4070 (12GB) or RTX 4080 (16GB) provide much better headroom for training.
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
